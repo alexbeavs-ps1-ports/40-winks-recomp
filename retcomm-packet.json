@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "40-winks-psx",
+  "name": "40 Winks",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "40-winks-recomp",
+  "rom_identity": {
+    "crc32": [
+      "fdcde564"
+    ],
+    "md5": [
+      "82721094cbe6539bb22c1fe4efb1e066"
+    ],
+    "sha1": [
+      "43fa48364b0693a4b6144b11b010cc80cc5af2c4"
+    ],
+    "disc_serials": [
+      "SLES-01937"
+    ],
+    "sizes": [
+      551478144
+    ],
+    "filenames": [
+      "40 Winks (Europe).cue",
+      "40 Winks (Europe).bin"
+    ],
+    "track_counts": [
+      1
+    ],
+    "disc_fps": [
+      "713ba9059fa39fe547692dcd449f1678fa7b7d3b1b27d19bcb20df00a9790ef2"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH5552.BIN",
+    "profile": "SCPH5552",
+    "crc32": [
+      "d786f0b9"
+    ],
+    "md5": [
+      "32736f17079d0b2b7024407c39bd3050"
+    ],
+    "sha1": [
+      "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+    ],
+    "sha256": [
+      "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH5552.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/40-winks-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "40-winks-*-windows-x64.zip",
+      "linux-x64": "40-winks-*-linux-x64.zip",
+      "macos-arm64": "40-winks-*-macos-arm64.zip",
+      "macos-x64": "40-winks-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "40_winks.exe",
+    "linux": "40_winks",
+    "macos": "40_winks"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/40-winks-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "40 Winks"
+id = "SLES-01937"
+players = 1
+exe = "disc/SLES_019.37"
+disc = "disc/40 Winks (Europe).cue"
+discs = ["disc/40 Winks (Europe).cue"]
+disc_serials = ["SLES-01937"]
+load_address = "0x80010000"
+entry_pc = "0x80010008"
+text_size = "0x000A7800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "40 Winks (Europe).bin"
+cue_name = "40 Winks (Europe).cue"
+boot_exe = "SLES_019.37"
+known_sizes = [551478144]
+known_md5 = [
+  "82721094cbe6539bb22c1fe4efb1e066",
+]
+known_sha1 = [
+  "43fa48364b0693a4b6144b11b010cc80cc5af2c4",
+]
+known_crc32 = [
+  "fdcde564",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "40 Winks Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "713ba9059fa39fe547692dcd449f1678fa7b7d3b1b27d19bcb20df00a9790ef2"

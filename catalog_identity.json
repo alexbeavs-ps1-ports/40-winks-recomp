@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "40 Winks",
+    "id": "SLES-01937",
+    "boot_exe": "SLES_019.37"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "Europe",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "40 Winks (Europe).cue",
+    "bin_name": "40 Winks (Europe).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 551478144,
+      "md5": "82721094cbe6539bb22c1fe4efb1e066",
+      "sha1": "43fa48364b0693a4b6144b11b010cc80cc5af2c4",
+      "crc32": "fdcde564"
+    },
+    "disc_fp": "713ba9059fa39fe547692dcd449f1678fa7b7d3b1b27d19bcb20df00a9790ef2"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x80010008",
+    "text_size": "0x000A7800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 970,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK — Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}
